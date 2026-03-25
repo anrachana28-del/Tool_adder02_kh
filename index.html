@@ -7,201 +7,271 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;}
-body{font-family:'JetBrains Mono',monospace;background:#0f0f10;color:#fff;margin:0;padding:0;}
+body{font-family:'JetBrains Mono',monospace;background:#0f0f10;color:#fff;margin:0;}
 .container{max-width:1000px;margin:auto;padding:15px;}
-section{background:#1e1e2a;border-radius:20px;padding:20px;margin-bottom:20px;box-shadow:0 6px 20px rgba(0,0,0,0.6);}
-.card-title{font-size:24px;font-weight:700;margin-bottom:15px;color:#00ff7f;text-align:center;}
-input, select{width:100%;padding:12px;margin-top:10px;border-radius:12px;border:none;background:#11141f;color:#fff;font-size:15px;outline:none;}
-input:focus, select:focus{border:1px solid #00ff7f;}
-button{border:none;padding:12px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:600;background:#00ff7f;color:#0f0f10;transition:0.2s;}
-button:hover{background:#00cc66;color:#fff;}
-button:disabled{background:#ff4c4c;color:#fff;cursor:not-allowed;}
-.btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px;}
-.btn-group button{flex:1;background:#11141f;color:#fff;}
-.btn-group button:hover{background:#00ff7f;color:#0f0f10;}
-.success{color:#00ff7f;font-weight:700;}
-.failed{color:#ff4c4c;font-weight:700;}
-.pending{color:#ffcc00;font-weight:700;}
-.skipped{color:#9999ff;font-weight:700;}
-.floodwait{background:#ffcc00;color:#000;font-weight:700;border-radius:6px;animation:blink 1.5s infinite;}
-@keyframes blink{0%,50%,100%{opacity:1;}25%,75%{opacity:0.5;}}
-.avatar{width:28px;height:28px;border-radius:50%;margin-right:8px;}
-ul{list-style:none;padding:0;margin-top:10px;max-height:400px;overflow-y:auto;}
-li{padding:8px;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;}
-.table-responsive{overflow-x:auto;}
-table{width:100%;border-collapse:collapse;}
-th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.1);}
-th{background:#11141f;color:#00ff7f;}
-.page{display:none;}
-.page.active{display:block;}
-.progress-bar{background:#11141f;height:14px;border-radius:10px;margin-top:10px;}
-.progress{background:#00ff7f;height:14px;width:0%;border-radius:10px;transition:width 0.3s;}
-.spinner{text-align:center;margin-top:10px;}
-#autoAddStatus{margin:10px 0;font-weight:700;color:#00ff7f;text-align:center;}
-.countdown{font-weight:700;}
-.green{color:#00ff7f;}
-.yellow{color:#ffcc00;}
-.red{color:#ff4c4c;}
-.console-log{background:#11141f;padding:10px;border-radius:12px;height:200px;overflow-y:auto;font-size:13px;margin-top:10px;}
-#floodAlert{color:red;font-weight:700;margin-top:5px;display:none;}
+section{background:#1e1e2a;border-radius:20px;padding:20px;margin-bottom:20px;}
+.card-title{font-size:22px;font-weight:700;color:#00ff7f;text-align:center;margin-bottom:10px;}
+input,select{width:100%;padding:10px;margin-top:10px;border-radius:10px;background:#111;color:#fff;border:none;}
+button{width:100%;padding:12px;margin-top:10px;border:none;border-radius:10px;font-weight:700;cursor:pointer;}
+button:hover{opacity:0.85;}
+.success{color:#00ff7f;}
+.failed{color:#ff4c4c;}
+.skipped{color:orange;}
+.avatar{width:25px;height:25px;border-radius:50%;}
+ul{list-style:none;padding:0;max-height:300px;overflow-y:auto;}
+.console{background:#111;padding:10px;border-radius:10px;height:150px;overflow:auto;font-size:12px;}
+.progress-bar{background:#111;height:10px;border-radius:10px;margin-top:10px;}
+.progress{background:#00ff7f;height:10px;width:0%;border-radius:10px;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th,td{padding:5px;border:1px solid #222;text-align:left;}
+.bar-buttons{display:flex;gap:10px;margin-bottom:15px;}
+.bar-buttons button{flex:1;border-radius:10px;}
+#btnAutoAdd{background:#00ff7f;}
+#btnHistory{background:#00ccff;}
+#btnAccounts{background:#ffcc00;}
 </style>
 </head>
 <body>
 <div class="container">
 
-<!-- Navigation -->
-<div class="btn-group">
-<button class="nav-btn" data-page="accountsPage">Accounts</button>
-<button class="nav-btn" data-page="membersPage">Auto Add</button>
-<button class="nav-btn" data-page="uploadPage">Upload</button>
-<button class="nav-btn" data-page="historyPage">History</button>
+<!-- Top Bar Buttons -->
+<div class="bar-buttons">
+  <button id="btnAutoAdd">Auto Add</button>
+  <button id="btnHistory">History / Summary</button>
+  <button id="btnAccounts">Accounts Status</button>
 </div>
 
-<!-- Accounts -->
-<section id="accountsPage" class="page active">
-<div class="card-title">Accounts Status</div>
-<div class="table-responsive">
-<table>
-<thead>
-<tr>
-<th>ID</th><th>Phone</th><th>Status</th><th>FloodWait</th><th>Last Checked</th>
-</tr>
-</thead>
-<tbody id="accountsTable"></tbody>
-</table>
-</div>
+<!-- Auto Add Section -->
+<section id="sectionAutoAdd">
+<div class="card-title">Auto Add Members</div>
+<input id="source" placeholder="Source Group">
+<input id="target" placeholder="Target Group">
+<button id="start">START AUTO ADD</button>
+<div id="status"></div>
+<div id="counter">0</div>
+<div class="progress-bar"><div id="progress" class="progress"></div></div>
+<ul id="list"></ul>
+<div class="console" id="console"></div>
 </section>
 
-<!-- Auto Add -->
-<section id="membersPage" class="page">
-<div class="card-title">Auto Add Members</div>
-<label for="accountSelect">Select Account (optional):</label>
-<select id="accountSelect"></select>
-<div id="floodAlert">FloodWait Active 🚫</div>
-<input id="sourceGroupInput" placeholder="Source Group">
-<input id="targetGroupInput" placeholder="Target Group">
-<button id="startAutoAddBtn">Start Auto-Add</button>
-<div id="loading" class="spinner">⏳ Loading Members...</div>
-<div id="autoAddStatus"></div>
-<div id="autoAddCounter">0 / 0</div>
-<div class="progress-bar"><div id="autoAddProgress" class="progress"></div></div>
-<ul id="autoAddList"></ul>
-<div class="console-log" id="autoAddConsole"></div>
+<!-- History Section -->
+<section id="sectionHistory">
+<div class="card-title">History & Dashboard</div>
+<div class="dashboard" id="accountSummary"></div>
+<table id="historyTable">
+  <thead>
+    <tr>
+      <th>Username</th>
+      <th>Status</th>
+      <th>Reason</th>
+      <th>Account (Phone)</th>
+      <th>Time</th>
+    </tr>
+  </thead>
+  <tbody id="historyBody"></tbody>
+</table>
+<button id="refreshHistory">Refresh History</button>
+</section>
+
+<!-- Accounts Status Section -->
+<section id="sectionAccounts">
+<div class="card-title">Accounts Status</div>
+<table id="accountTable">
+  <thead>
+    <tr>
+      <th>Phone / ID</th>
+      <th>Status</th>
+      <th>FloodWait Until</th>
+      <th>Last Checked</th>
+    </tr>
+  </thead>
+  <tbody id="accountBody"></tbody>
+</table>
+<button id="refreshAccounts">Refresh Accounts</button>
 </section>
 
 <script>
-// ===== Navigation =====
-document.querySelectorAll(".nav-btn").forEach(btn=>{
-  btn.onclick=()=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("active")); document.getElementById(btn.dataset.page).classList.add("active");}
-});
+const startBtn=document.getElementById("start")
+const status=document.getElementById("status")
+const counter=document.getElementById("counter")
+const progress=document.getElementById("progress")
+const list=document.getElementById("list")
+const consoleBox=document.getElementById("console")
+const historyBody=document.getElementById("historyBody")
+const refreshHistoryBtn=document.getElementById("refreshHistory")
+const accountSummaryDiv=document.getElementById("accountSummary")
+const accountBody=document.getElementById("accountBody")
+const refreshAccountsBtn=document.getElementById("refreshAccounts")
 
-// ===== Console Log =====
-function logConsole(msg){
-  autoAddConsole.innerHTML += msg + "<br>";
-  autoAddConsole.scrollTop = autoAddConsole.scrollHeight;
+const btnAutoAdd=document.getElementById("btnAutoAdd")
+const btnHistory=document.getElementById("btnHistory")
+const btnAccounts=document.getElementById("btnAccounts")
+const sectionAutoAdd=document.getElementById("sectionAutoAdd")
+const sectionHistory=document.getElementById("sectionHistory")
+const sectionAccounts=document.getElementById("sectionAccounts")
+
+btnAutoAdd.onclick=()=>{ sectionAutoAdd.scrollIntoView({behavior:"smooth"}) }
+btnHistory.onclick=()=>{ sectionHistory.scrollIntoView({behavior:"smooth"}) }
+btnAccounts.onclick=()=>{ sectionAccounts.scrollIntoView({behavior:"smooth"}) }
+
+let offset=0,total=0,accIndex=0
+let historySet=new Set()
+
+function log(msg){
+  consoleBox.innerHTML+=msg+"<br>"
+  consoleBox.scrollTop=consoleBox.scrollHeight
 }
 
-// ===== Auto Add Members 10 per batch with countdown =====
-const startAutoAddBtn=document.getElementById("startAutoAddBtn"),
-      autoAddList=document.getElementById("autoAddList"),
-      counter=document.getElementById("autoAddCounter"),
-      progress=document.getElementById("autoAddProgress"),
-      autoAddStatus=document.getElementById("autoAddStatus"),
-      loading=document.getElementById("loading"),
-      autoAddConsole=document.getElementById("autoAddConsole"),
-      sourceGroupInput=document.getElementById("sourceGroupInput"),
-      targetGroupInput=document.getElementById("targetGroupInput");
+// ===== History & Dashboard =====
+async function loadHistory(){
+  const res = await fetch("/history")
+  const data = await res.json()
+  historyBody.innerHTML=""
+  historySet.clear()
+  const accountStats={}
+  Object.values(data).forEach(h=>{
+    historySet.add(h.user_id||h.username)
+    const tr=document.createElement("tr")
+    tr.innerHTML=`
+      <td>${h.username||h.user_id}</td>
+      <td class="${h.status==="success"?"success":(h.status==="failed"?"failed":"skipped")}">${h.status}</td>
+      <td>${h.reason}</td>
+      <td>${h.accountUsed||"-"}</td>
+      <td>${new Date(h.timestamp).toLocaleString()}</td>
+    `
+    historyBody.appendChild(tr)
+    const acc=h.accountUsed||"-"
+    if(!accountStats[acc]) accountStats[acc]={success:0,failed:0,skipped:0}
+    if(h.status==="success") accountStats[acc].success++
+    else if(h.status==="failed") accountStats[acc].failed++
+    else if(h.status==="skipped") accountStats[acc].skipped++
+  })
+  accountSummaryDiv.innerHTML=""
+  Object.keys(accountStats).forEach(acc=>{
+    const div=document.createElement("div")
+    const s=accountStats[acc].success
+    const f=accountStats[acc].failed
+    const sk=accountStats[acc].skipped
+    div.innerHTML=`${acc}: ✅${s} | ❌${f} | ⏭️${sk}`
+    accountSummaryDiv.appendChild(div)
+  })
+}
+refreshHistoryBtn.onclick=loadHistory
+loadHistory()
 
-startAutoAddBtn.onclick=async()=>{
-  const source=sourceGroupInput.value.trim(), target=targetGroupInput.value.trim();
-  if(!source||!target) return alert("Enter groups");
-  loading.style.display="block"; autoAddStatus.innerText="Fetching members..."; autoAddConsole.innerHTML="";
-  
-  // ===== Fetch ALL members =====
-  let allMembers=[], offset=0, limit=100;
+// ===== Accounts Table =====
+async function loadAccounts(){
+  const res = await fetch("/account-status")
+  const data = await res.json()
+  accountBody.innerHTML=""
+  Object.values(data).forEach(acc=>{
+    const tr=document.createElement("tr")
+    tr.innerHTML=`
+      <td>${acc.phone||acc.id}</td>
+      <td class="${acc.status==="active"?"success":(acc.status==="floodwait"?"skipped":"failed")}">${acc.status}</td>
+      <td>${acc.floodWaitUntil ? new Date(acc.floodWaitUntil).toLocaleString() : "-"}</td>
+      <td>${acc.lastChecked ? new Date(acc.lastChecked).toLocaleString() : "-"}</td>
+    `
+    accountBody.appendChild(tr)
+  })
+}
+refreshAccountsBtn.onclick=loadAccounts
+loadAccounts()
+setInterval(loadAccounts,30000)
+
+// ===== Get Accounts =====
+async function getAccounts(){ const res=await fetch("/account-status"); return await res.json() }
+function nextAccount(data, startIndex){
+  const now = Date.now()
+  const keys = Object.keys(data)
+  for(let i=0;i<keys.length;i++){
+    let idx=(startIndex+i)%keys.length
+    let acc=data[keys[idx]]
+    if(acc.status==="active" && (!acc.floodWaitUntil || acc.floodWaitUntil<now)){
+      return {id:keys[idx], index:idx}
+    }
+  }
+  return null
+}
+
+// ===== Auto Join All Accounts =====
+async function autoJoinAllAccounts(group){
+  const accounts = await getAccounts()
+  for(const key of Object.keys(accounts)){
+    const acc = accounts[key]
+    if(acc.status!=="active") continue
+    try{
+      await fetch("/auto-join", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({group, account:acc.id})})
+      log(`✅ ${acc.id} joined group`)
+      await new Promise(r=>setTimeout(r,500))
+    }catch(e){
+      log(`❌ ${acc.id} join failed: ${e.message}`)
+    }
+  }
+}
+
+// ===== Start Auto Add =====
+startBtn.onclick = async () => {
+  const source = document.getElementById("source").value.trim()
+  const target = document.getElementById("target").value.trim()
+  if(!source||!target) return alert("Enter group")
+
+  offset=0; total=0; accIndex=0
+  list.innerHTML=""; consoleBox.innerHTML=""
+
+  status.innerText="Joining all accounts to source group..."
+  await autoJoinAllAccounts(source)
+  status.innerText="Joining all accounts to target group..."
+  await autoJoinAllAccounts(target)
+
   while(true){
-    const res=await fetch("/members",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({group:source, offset, limit})});
-    const data=await res.json();
-    if(data.error){ alert(data.error); loading.style.display="none"; return; }
-    allMembers = allMembers.concat(data.members);
-    if(!data.hasMore) break;
-    offset = data.nextOffset;
-  }
-  loading.style.display="none";
+    status.innerText = "Fetching 50 members..."
+    const res = await fetch("/members",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({group:source, offset, limit:50})
+    })
+    const data = await res.json()
+    if(data.error){ alert(data.error); break }
+    const members = data.members||[]
+    if(members.length===0) break
+    offset = data.nextOffset
+    const accounts = await getAccounts()
 
-  // ===== Accounts =====
-  const accRes=await fetch("/account-status"); const accData=await accRes.json();
-  let accountsList=Object.keys(accData); let accIndex=0;
-  const histRes=await fetch("/history"); const histData=await histRes.json(); const histList = Object.values(histData||{});
-
-  let processed=0;
-  autoAddList.innerHTML=""; counter.innerText=`0 / ${allMembers.length}`; progress.style.width=`0%`;
-
-  function getNextAvailableAccount(startIndex){
-    const now = Date.now();
-    for(let i=0;i<accountsList.length;i++){
-      let idx = (startIndex + i) % accountsList.length;
-      const acc = accData[accountsList[idx]];
-      if(acc.status === "active" && (!acc.floodWaitUntil || acc.floodWaitUntil <= now)){
-        return idx;
-      }
-    }
-    return -1;
-  }
-
-  // ===== Batch Add 10 members at a time =====
-  let batchSize=10;
-  for(let i=0;i<allMembers.length;i+=batchSize){
-    const batch = allMembers.slice(i, i+batchSize);
-    autoAddStatus.innerText=`Adding batch ${Math.floor(i/batchSize)+1} / ${Math.ceil(allMembers.length/batchSize)}...`;
-
-    for(const m of batch){
-      const nowTime = new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Phnom_Penh',hour12:true});
-      const alreadyHistory = histList.some(h => (h.username===m.username || h.user_id===m.user_id) && h.status==="success");
-      if(alreadyHistory){
-        logConsole(`[SKIP ${nowTime}] ${m.username||m.user_id} already in history`);
-        processed++; counter.innerText=`${processed} / ${allMembers.length}`; progress.style.width=`${Math.floor((processed/allMembers.length)*100)}%`;
-        continue;
+    for(const m of members){
+      if(historySet.has(m.user_id||m.username)){
+        log(`⏭️ Skipped ${m.username||m.user_id}`)
+        const li=document.createElement("li")
+        li.innerHTML=`<img class="avatar" src="${m.avatar}" onerror="this.src='https://via.placeholder.com/40?text=U'"> ${m.username||m.user_id} → <span class="skipped">skipped</span>`
+        list.appendChild(li)
+        total++; counter.innerText=total; progress.style.width=(total%100)+"%"
+        continue
       }
 
-      let nextAccIdx=getNextAvailableAccount(accIndex);
-      if(nextAccIdx===-1){ 
-          autoAddStatus.innerText="All accounts FloodWait. Waiting..."; 
-          await new Promise(r=>setTimeout(r,5000)); 
-          nextAccIdx=getNextAvailableAccount(accIndex); 
-          if(nextAccIdx===-1) break; 
-      }
-      accIndex=nextAccIdx;
-      const currentAccount=accountsList[accIndex];
+      const acc = nextAccount(accounts, accIndex)
+      if(!acc){ await new Promise(r=>setTimeout(r,5000)); continue }
+      accIndex = acc.index
+      log(`Using account ${acc.id} → ${m.username||m.user_id}`)
 
-      logConsole(`[INFO ${nowTime}] Using account: ${currentAccount} for ${m.username||m.user_id}`);
+      const addRes = await fetch("/add-member",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({username:m.username,user_id:m.user_id,access_hash:m.access_hash,targetGroup:target})
+      })
+      const result = await addRes.json()
+      if(result.status==="success") await new Promise(r=>setTimeout(r,20000))
 
-      const addRes=await fetch("/add-member",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:m.username,user_id:m.user_id,access_hash:m.access_hash,targetGroup:target})});
-      const result=await addRes.json();
-
-      const li=document.createElement("li");
-      li.innerHTML=`<img class="avatar" src="${m.avatar}" onerror="this.src='https://via.placeholder.com/40?text=U'"> ${m.username||m.user_id} → <span class="${result.status==='success'?'success':result.status==='skipped'?'skipped':'failed'}">${result.status}</span> by ${result.accountUsed} <span class="pending">[${nowTime}]</span><br><span class="pending">Reason: ${result.reason||'N/A'}</span>`;
-      autoAddList.appendChild(li); autoAddList.scrollTop=autoAddList.scrollHeight;
-
-      processed++; counter.innerText=`${processed} / ${allMembers.length}`; progress.style.width=`${Math.floor((processed/allMembers.length)*100)}%`;
-
-      if(result.status==="success") accIndex=(accIndex+1)%accountsList.length;
-    }
-
-    // ===== Countdown before next batch =====
-    if(i+batchSize<allMembers.length){
-      let countdown = 10; // 10 seconds between batches
-      autoAddStatus.innerText=`Waiting ${countdown}s before next batch...`;
-      while(countdown>0){
-        await new Promise(r=>setTimeout(r,1000));
-        countdown--;
-        autoAddStatus.innerText=`Waiting ${countdown}s before next batch...`;
-      }
+      const li=document.createElement("li")
+      li.innerHTML=`<img class="avatar" src="${m.avatar}" onerror="this.src='https://via.placeholder.com/40?text=U'"> ${m.username||m.user_id} → <span class="${result.status==="success"?"success":(result.status==="failed"?"failed":"skipped")}">${result.status}</span> (${acc.id})`
+      list.appendChild(li)
+      total++; counter.innerText=total; progress.style.width=(total%100)+"%"
     }
   }
 
-  autoAddStatus.innerText="Auto Add Finished! ✅"; alert("Auto Add Finished");
-};
+  status.innerText="Finished ✅"
+  loadHistory()
+  loadAccounts()
+}
 </script>
 </body>
 </html>
